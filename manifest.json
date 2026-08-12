@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "MotivTab: Motivational Quotes for New Tab",
-    "version": "2.0.1",
+    "version": "3.0.0",
     "author": "Akarsh T P",
     "description": "A lightning fast, zero data extension that replaces your new tab with motivational quotes. Fast, beautiful, and customizable.",
     "homepage_url": "https://github.com/akarshtp/motivational-quotes-new-tab",

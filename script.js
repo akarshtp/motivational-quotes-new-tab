@@ -23,6 +23,7 @@ const settingsPanel = document.getElementById('settings-panel');
 const fontSizeSelect = document.getElementById('font-size-select');
 const fontFamilySelect = document.getElementById('font-family-select');
 const fontItalicCheck = document.getElementById('font-italic-check');
+const fontBoldCheck = document.getElementById('font-bold-check');
 const bgPresetGrid = document.getElementById('bg-preset-grid');
 const resetSettingsBtn = document.getElementById('reset-settings-btn');
 const quotePositionSelect = document.getElementById('quote-position-select');
@@ -106,6 +107,7 @@ const SETTINGS_KEYS = [
     'fontSize',
     'fontFamily',
     'fontItalic',
+    'fontBold',
     'quotePosition',
     'searchEnabled',
     'bookmarksEnabled',
@@ -129,6 +131,7 @@ const DEFAULTS = {
     fontSize: 'medium',
     fontFamily: 'sans',
     fontItalic: true,
+    fontBold: false,
     quotePosition: 'center',
     searchEnabled: false,
     bookmarksEnabled: false,
@@ -144,6 +147,10 @@ const DEFAULTS = {
 };
 
 const BG_PRESETS = [
+    { id: 'summit', label: 'Summit' },
+    { id: 'woodlands', label: 'Woodlands' },
+    { id: 'stargazer', label: 'Stargazer' },
+    { id: 'crimson', label: 'Crimson' },
     { id: 'sunset', label: 'Sunset' },
     { id: 'ocean', label: 'Ocean' },
     { id: 'forest', label: 'Forest' },
@@ -155,7 +162,7 @@ const BG_PRESETS = [
 ];
 
 const FONT_SIZE_CLASSES = ['font-size-small', 'font-size-medium', 'font-size-large'];
-const FONT_FAMILY_CLASSES = ['font-family-sans', 'font-family-serif', 'font-family-mono', 'font-family-cursive', 'font-family-system'];
+const FONT_FAMILY_CLASSES = ['font-family-sans', 'font-family-anthropic', 'font-family-serif', 'font-family-mono', 'font-family-cursive', 'font-family-system'];
 
 const FETCH_TIMEOUT_MS = 8000;
 const REFILL_DEBOUNCE_MS = 350;
@@ -714,6 +721,7 @@ function applyAppearance(settings) {
     const fontSize = settings.fontSize ?? DEFAULTS.fontSize;
     const fontFamily = settings.fontFamily ?? DEFAULTS.fontFamily;
     const fontItalic = settings.fontItalic ?? DEFAULTS.fontItalic;
+    const fontBold = settings.fontBold ?? DEFAULTS.fontBold;
 
     document.body.style.color = textColor;
     textPicker.value = textColor;
@@ -732,6 +740,9 @@ function applyAppearance(settings) {
 
     document.body.classList.toggle('font-not-italic', !fontItalic);
     fontItalicCheck.checked = fontItalic;
+
+    document.body.classList.toggle('font-weight-bold', fontBold);
+    fontBoldCheck.checked = fontBold;
 
     bgCustomRemove.classList.toggle('hidden', !cachedBgCustomImage);
 
@@ -854,7 +865,9 @@ function buildPresetGrid() {
         btn.className = 'bg-preset-btn';
         btn.dataset.preset = id;
         btn.title = label;
+        
         btn.style.backgroundImage = `url("${presetImageUrl(id)}")`;
+        
         btn.addEventListener('click', () => {
             saveSettings({ bgMode: 'preset', bgPreset: id });
         });
@@ -938,20 +951,19 @@ editBtn.addEventListener('click', (e) => {
     toggleSettings();
 });
 
-settingsPanel.addEventListener('click', (e) => {
-    e.stopPropagation();
+/* Close settings on backdrop click */
+document.getElementById('settings-modal-backdrop').addEventListener('click', () => {
+    closeSettings();
 });
 
-/* Close settings on outside click */
-document.addEventListener('click', (e) => {
-    if (settingsPanelOpen &&
-        !settingsPanel.contains(e.target) &&
-        e.target !== editBtn &&
-        !bookmarkModal.contains(e.target) &&
-        !favoritesModal.contains(e.target) &&
-        !confirmModal.contains(e.target)) {
-        closeSettings();
-    }
+/* Close settings on close button click */
+document.getElementById('settings-modal-close').addEventListener('click', () => {
+    closeSettings();
+});
+
+/* Settings card click should not propagate to backdrop */
+document.querySelector('.settings-modal-card').addEventListener('click', (e) => {
+    e.stopPropagation();
 });
 
 /* Color pickers */
@@ -978,6 +990,10 @@ fontFamilySelect.addEventListener('change', (e) => {
 
 fontItalicCheck.addEventListener('change', (e) => {
     saveSettings({ fontItalic: e.target.checked });
+});
+
+fontBoldCheck.addEventListener('change', (e) => {
+    saveSettings({ fontBold: e.target.checked });
 });
 
 /* Position */

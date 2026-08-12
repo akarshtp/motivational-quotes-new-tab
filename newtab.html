@@ -91,131 +91,145 @@
         </div>
     </div>
 
-    <div id="settings-panel">
-        <section class="settings-section">
-            <h3 class="settings-heading">Layout</h3>
-            <label class="settings-row">
-                Quote position
-                <select id="quote-position-select">
-                    <option value="center">Center</option>
-                    <option value="top">Top</option>
-                    <option value="bottom">Bottom</option>
-                </select>
-            </label>
-            <label class="settings-row settings-check">
-                <input type="checkbox" id="clock-enabled-check" checked>
-                Show clock
-            </label>
-            <label class="settings-row" id="clock-format-row">
-                Clock format
-                <select id="clock-format-select">
-                    <option value="12h">12-hour</option>
-                    <option value="24h">24-hour</option>
-                </select>
-            </label>
-            <label class="settings-row settings-check">
-                <input type="checkbox" id="greeting-enabled-check" checked>
-                Show greeting
-            </label>
-
-        </section>
-
-        <section class="settings-section">
-            <h3 class="settings-heading">Dashboard</h3>
-            <label class="settings-row settings-check">
-                <input type="checkbox" id="search-enabled-check">
-                Show search bar
-            </label>
-            <label class="settings-row settings-check">
-                <input type="checkbox" id="bookmarks-enabled-check">
-                Show bookmarks
-            </label>
-            <div id="dashboard-options">
-                <label class="settings-row">
-                    Theme
-                    <select id="dashboard-theme-select">
-                        <option value="dark">Dark</option>
-                        <option value="light">Light</option>
-                    </select>
-                </label>
-                <label class="settings-row">
-                    Bookmark rows
-                    <select id="bookmark-rows-select">
-                        <option value="1">1 row</option>
-                        <option value="2">2 rows</option>
-                    </select>
-                </label>
-                <label class="settings-row">
-                    Search engine
-                    <select id="search-engine-select">
-                        <option value="google">Google</option>
-                        <option value="duckduckgo">DuckDuckGo</option>
-                        <option value="bing">Bing</option>
-                    </select>
-                </label>
+    <div id="settings-panel" class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-heading">
+        <div class="settings-modal-backdrop" id="settings-modal-backdrop"></div>
+        <div class="settings-modal-card">
+            <div class="settings-modal-header">
+                <h3 id="settings-modal-heading">Settings</h3>
+                <button type="button" id="settings-modal-close" class="settings-modal-close" aria-label="Close">&times;</button>
             </div>
-        </section>
+            <div class="settings-modal-body">
+                <section class="settings-section">
+                    <h4 class="settings-heading">Layout</h4>
+                    <label class="settings-row">
+                        Quote position
+                        <select id="quote-position-select">
+                            <option value="center">Center</option>
+                            <option value="top">Top</option>
+                            <option value="bottom">Bottom</option>
+                        </select>
+                    </label>
+                    <label class="settings-row settings-check">
+                        <input type="checkbox" id="clock-enabled-check" checked>
+                        Show clock
+                    </label>
+                    <label class="settings-row" id="clock-format-row">
+                        Clock format
+                        <select id="clock-format-select">
+                            <option value="12h">12-hour</option>
+                            <option value="24h">24-hour</option>
+                        </select>
+                    </label>
+                    <label class="settings-row settings-check">
+                        <input type="checkbox" id="greeting-enabled-check" checked>
+                        Show greeting
+                    </label>
+                </section>
 
-        <section class="settings-section">
-            <h3 class="settings-heading">Text</h3>
-            <label class="settings-row">
-                Size
-                <select id="font-size-select">
-                    <option value="small">Small</option>
-                    <option value="medium" selected>Medium</option>
-                    <option value="large">Large</option>
-                </select>
-            </label>
-            <label class="settings-row">
-                Style
-                <select id="font-family-select">
-                    <option value="sans">Sans</option>
-                    <option value="serif">Serif</option>
-                    <option value="mono">Mono</option>
-                    <option value="cursive">Cursive</option>
-                    <option value="system">System</option>
-                </select>
-            </label>
-            <label class="settings-row settings-check">
-                <input type="checkbox" id="font-italic-check" checked>
-                Italic quote
-            </label>
-            <label class="settings-row">
-                Color
-                <input type="color" id="text-picker" value="#ffffff">
-            </label>
-        </section>
+                <section class="settings-section">
+                    <h4 class="settings-heading">Dashboard</h4>
+                    <label class="settings-row settings-check">
+                        <input type="checkbox" id="search-enabled-check">
+                        Show search bar
+                    </label>
+                    <label class="settings-row settings-check">
+                        <input type="checkbox" id="bookmarks-enabled-check">
+                        Show bookmarks
+                    </label>
+                    <div id="dashboard-options">
+                        <label class="settings-row">
+                            Theme
+                            <select id="dashboard-theme-select">
+                                <option value="dark">Dark</option>
+                                <option value="light">Light</option>
+                            </select>
+                        </label>
+                        <label class="settings-row">
+                            Bookmark rows
+                            <select id="bookmark-rows-select">
+                                <option value="1">1 row</option>
+                                <option value="2">2 rows</option>
+                            </select>
+                        </label>
+                        <label class="settings-row">
+                            Search engine
+                            <select id="search-engine-select">
+                                <option value="google">Google</option>
+                                <option value="duckduckgo">DuckDuckGo</option>
+                                <option value="bing">Bing</option>
+                            </select>
+                        </label>
+                    </div>
+                </section>
 
-        <section class="settings-section">
-            <h3 class="settings-heading">Background</h3>
-            <label class="settings-row">
-                Solid color
-                <input type="color" id="bg-picker" value="#000000">
-            </label>
-            <p class="settings-hint">Or pick a preset:</p>
-            <div id="bg-preset-grid" class="bg-preset-grid"></div>
-            <p class="settings-hint">Or use your own:</p>
-            <div class="custom-upload-row">
-                <button type="button" id="bg-custom-btn" class="custom-upload-btn">Upload image</button>
-                <button type="button" id="bg-custom-remove" class="custom-upload-remove hidden">Remove</button>
+                <section class="settings-section">
+                    <h4 class="settings-heading">Text</h4>
+                    <label class="settings-row">
+                        Size
+                        <select id="font-size-select">
+                            <option value="small">Small</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </label>
+                    <label class="settings-row">
+                        Style
+                        <select id="font-family-select">
+                            <option value="sans">Sans</option>
+                            <option value="anthropic">AI Serif</option>
+                            <option value="serif">Classic Serif</option>
+                            <option value="mono">Mono</option>
+                            <option value="cursive">Cursive</option>
+                            <option value="system">System</option>
+                        </select>
+                    </label>
+                    <label class="settings-row settings-check">
+                        <input type="checkbox" id="font-italic-check" checked>
+                        Italic quote
+                    </label>
+                    <label class="settings-row settings-check">
+                        <input type="checkbox" id="font-bold-check">
+                        Bold quote
+                    </label>
+                    <label class="settings-row">
+                        Color
+                        <input type="color" id="text-picker" value="#ffffff">
+                    </label>
+                </section>
+
+                <section class="settings-section">
+                    <h4 class="settings-heading">Background</h4>
+                    <label class="settings-row">
+                        Solid color
+                        <input type="color" id="bg-picker" value="#000000">
+                    </label>
+                    <p class="settings-hint">Or pick a preset:</p>
+                    <div id="bg-preset-grid" class="bg-preset-grid"></div>
+                    <p class="settings-hint">Or use your own:</p>
+                    <div class="custom-upload-row">
+                        <button type="button" id="bg-custom-btn" class="custom-upload-btn">Upload image</button>
+                        <button type="button" id="bg-custom-remove" class="custom-upload-remove hidden">Remove</button>
+                    </div>
+                    <input type="file" id="bg-custom-input" accept="image/*" class="hidden">
+                </section>
+
+                <section class="settings-section settings-actions-section">
+                    <div class="settings-btn-row">
+                        <button type="button" id="view-favorites-btn" class="view-favorites-btn">Favorites <span id="favorites-count"></span></button>
+                        <button type="button" id="view-history-btn" class="view-favorites-btn">History</button>
+                    </div>
+                    <div class="settings-btn-row">
+                        <button type="button" id="export-data-btn" class="view-favorites-btn">Export Backup</button>
+                        <button type="button" id="import-data-btn" class="view-favorites-btn">Import Backup</button>
+                        <input type="file" id="import-data-input" accept=".json" class="hidden">
+                    </div>
+                    <button type="button" id="reset-settings-btn" class="reset-btn">Reset to defaults</button>
+                </section>
+
+                <div class="settings-footer">
+                    <a href="https://zenquotes.io/" target="_blank" rel="noopener noreferrer">Quotes provided by ZenQuotes API</a>
+                </div>
             </div>
-            <input type="file" id="bg-custom-input" accept="image/*" class="hidden">
-        </section>
-
-        <div style="display:flex; gap:8px; margin-bottom: 8px;">
-            <button type="button" id="view-favorites-btn" class="view-favorites-btn" style="margin:0;">Favorites <span id="favorites-count"></span></button>
-            <button type="button" id="view-history-btn" class="view-favorites-btn" style="margin:0;">History</button>
-        </div>
-
-        <div style="display:flex; gap:8px; margin-bottom: 8px;">
-            <button type="button" id="export-data-btn" class="view-favorites-btn" style="margin:0;">Export Backup</button>
-            <button type="button" id="import-data-btn" class="view-favorites-btn" style="margin:0;">Import Backup</button>
-            <input type="file" id="import-data-input" accept=".json" class="hidden">
-        </div>
-
-        <button type="button" id="reset-settings-btn" class="reset-btn">Reset to defaults</button>
-        <div style="display:flex; flex-direction:column; align-items:center; margin-top: 8px; border-top: 1px solid #444; padding-top: 12px;">
-            <a href="https://zenquotes.io/" target="_blank" rel="noopener noreferrer" style="color: #888; font-size: 0.7rem; text-decoration: none;">Quotes provided by ZenQuotes API</a>
         </div>
     </div>
 
